@@ -5,8 +5,8 @@ function Counter() {
 
   const handleDelayedIncrement = () => {
     setTimeout(() => {
-      setCount(count + 1);
-      console.log('当前count值:', count);
+      setCount(prevCount => prevCount + 1);
+      console.log('延迟+1已触发');
     }, 1000);
   };
 
