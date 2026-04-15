@@ -21,7 +21,7 @@ function UserList() {
     };
 
     fetchData();
-  }, [users]);
+  }, []);
 
   return (
     <div>
