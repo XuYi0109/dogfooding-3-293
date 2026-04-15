@@ -1,0 +1,63 @@
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.section {
+  border: 1px solid #ccc;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 8px;
+}
+
+h1 {
+  color: #333;
+  text-align: center;
+}
+
+h2 {
+  color: #666;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+}
+
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+input {
+  padding: 8px;
+  margin: 5px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.user-item {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.debug-info {
+  background: #fff3cd;
+  padding: 15px;
+  border-radius: 4px;
+  margin-top: 20px;
+}
+
+.counter-display {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 10px 0;
+}
