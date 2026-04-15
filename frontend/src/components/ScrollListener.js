@@ -5,15 +5,22 @@ function ScrollListener() {
   const [mountCount, setMountCount] = useState(0);
 
   useEffect(() => {
-    setMountCount(prev => prev + 1);
+    let currentMountCount;
+    setMountCount(prev => {
+      currentMountCount = prev + 1;
+      return currentMountCount;
+    });
     
     const handleScroll = () => {
-      console.log('滚动事件触发次数:', mountCount, '位置:', window.scrollY);
+      console.log('滚动事件触发次数:', currentMountCount, '位置:', window.scrollY);
       setScrollY(window.scrollY);
     };
 
     window.addEventListener('scroll', handleScroll);
 
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (

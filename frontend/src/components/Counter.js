@@ -5,8 +5,11 @@ function Counter() {
 
   const handleDelayedIncrement = () => {
     setTimeout(() => {
-      setCount(count + 1);
-      console.log('当前count值:', count);
+      setCount(prevCount => {
+        const newCount = prevCount + 1;
+        console.log('当前count值:', newCount);
+        return newCount;
+      });
     }, 1000);
   };
 
