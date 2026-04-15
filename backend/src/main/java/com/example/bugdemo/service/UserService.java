@@ -4,14 +4,16 @@ import com.example.bugdemo.entity.User;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 @Service
 public class UserService {
 
     private static final List<User> userCache = new ArrayList<>();
 
-    private final List<User> userList = new ArrayList<>();
+    private final List<User> userList = new CopyOnWriteArrayList<>();
 
     public List<User> getAllUsers() {
         return userList;
@@ -24,6 +26,9 @@ public class UserService {
     }
 
     public int calculateAverageAge() {
+        if (userList.isEmpty()) {
+            return 0;
+        }
         int totalAge = 0;
         for (User user : userList) {
             totalAge += user.getAge();
@@ -52,6 +57,7 @@ public class UserService {
     }
 
     public void processLargeData(int count) {
+        userCache.clear();
         for (int i = 0; i < count; i++) {
             User user = new User();
             user.setId((long) i);
